@@ -19,3 +19,15 @@
     else if (e.target.classList.contains('knob')) set(document.body.classList.contains('quick') ? 'full' : 'quick');
   });
 })();
+/* Main menu on phones: the three-line button opens and closes it, like the main website. */
+(function () {
+  var t = document.querySelector('.navbar-toggler');
+  if (!t) return;
+  t.addEventListener('click', function () {
+    var open = document.body.classList.toggle('menu-open');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  var nav = document.querySelector('.nav-section');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();

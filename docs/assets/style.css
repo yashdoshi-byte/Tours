@@ -423,3 +423,194 @@ h2.sh{margin-top:.15em}
   .ov-ph img{width:44px;height:44px}
   details.faq>summary{list-style:none}
 }
+
+/* =====================================================================================
+   SITE THEME (2 Dec 2026): the tour pages now use the exact look of bluediamondvoyage.com.
+   Measured on the live site: Poppins (regular / medium / semibold / bold), body 15px/1.5 #212529 on #F5F5F7,
+   h1 54px bold, h2 40px bold #1D1D1F with a grey second half (#5B5B60), buttons
+   linear-gradient(90deg,#0E68A7,#128ADE) radius 15px padding 8px 40px, white boxes with
+   0 5px 10px rgba(0,0,0,.2), white 70% blurred menu bar, logo 150px, four-column footer,
+   WhatsApp and mail tabs fixed on the right edge, round back-to-top button #1076BE.
+   Everything above stays for structure; this layer re-skins it.
+   ===================================================================================== */
+:root{
+  --ink:#212529;--head:#1D1D1F;--gray:#5B5B60;--muted:#6c6c72;--line:#e4e4e8;--bg:#F5F5F7;--card:#fff;
+  --blue:#0E68A7;--blue2:#128ADE;--deep:#0E68A7;--accent:#1076BE;--iconbg:#eef5fb;
+  --grad:linear-gradient(90deg,#0E68A7,#128ADE);--cardgrad:linear-gradient(90deg,#0E68A7,#128ADE);
+  --shadow:0 5px 10px 0 rgba(0,0,0,.2);--r:15px;--r-sm:15px
+}
+body{font-family:Poppins,poppins,sans-serif;font-size:15px;line-height:1.5;color:var(--ink);background:var(--bg)}
+h1,h2,h3,h4{font-family:Poppins,poppins,sans-serif;letter-spacing:0;color:var(--head)}
+a{color:var(--blue)}
+.wrap,.container{max-width:1140px;margin:0 auto;padding:0 12px}
+strong,b{font-weight:600}
+
+/* menu bar, as on the main site */
+.nav-section{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:30px;transition:padding .25s}
+.nav-section.scrolled{padding-top:0}
+.snav{background:transparent;transition:background .25s}
+.nav-section.scrolled .snav{background:rgba(255,255,255,.7);backdrop-filter:blur(70px);-webkit-backdrop-filter:blur(70px)}
+.snav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:73px}
+.navbar-brand{display:block;flex:0 0 auto}
+.snav .logo-img{width:150px;height:auto;display:block;filter:none}
+.navbar-collapse{display:flex;align-items:center;gap:10px}
+.navbar-nav{display:flex;list-style:none;margin:0;padding:0}
+.nav-link{display:block;font-family:Poppins,sans-serif;font-weight:500;font-size:14px;color:#000;text-decoration:none;padding:10px 20px}
+.nav-link:hover,.nav-link.active{color:var(--blue)}
+.all-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--grad);color:#fff!important;text-decoration:none;
+  font-family:Poppins,sans-serif;font-weight:400;font-size:15px;line-height:1.5;padding:8px 40px;border-radius:15px;border:0;text-align:center}
+.all-btn:hover{filter:brightness(1.08)}
+.navbar-toggler{display:none;background:none;border:0;padding:8px;cursor:pointer}
+.menuline{display:block;width:26px;height:2px;background:#1D1D1F;margin:6px 0;transition:transform .2s,opacity .2s}
+.menu-open .menuline:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-open .menuline:nth-child(2){opacity:0}
+.menu-open .menuline:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* buttons: every button on the page is the site's gradient or its outline */
+.btn-grad,.btn-blue{background:var(--grad);color:#fff!important;font-weight:400;font-size:15px;padding:8px 40px;border-radius:15px;box-shadow:none}
+.btn-grad.big{padding:10px 40px;font-size:15px}
+.btn-grad span{display:none}
+.btn-glass,.btn-ghost{display:inline-flex;justify-content:center;align-items:center;padding:7px 38px;border-radius:15px;font-weight:400;font-size:15px;
+  color:var(--blue)!important;background:#fff;border:1px solid var(--blue);text-decoration:none}
+
+/* cover: an inner-page banner like Experiences, the tour photo behind a light wash, title centred */
+.hero{color:var(--ink);background:var(--bg);padding:220px 0 120px;text-align:center}
+.hero:after{display:none}
+.hero .worldmap{display:none}
+.hero-in{display:block;position:static}
+.hero-txt{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.hero-photo{position:absolute;inset:0;margin:0;transform:none;z-index:0}
+.hero-photo>img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;border:0;box-shadow:none}
+.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,245,247,.55) 0%,rgba(245,245,247,.78) 55%,#F5F5F7 100%)}
+.hero-photo figcaption,.logo-pin{display:none}
+.hero h1{font-weight:700;font-size:54px;line-height:1.2;letter-spacing:0;color:#212529;margin:.15em 0 .25em}
+.tagline{font-weight:500;font-size:18px;color:#212529;margin:0 auto 26px;max-width:720px}
+.kicker{margin:14px 0 0;padding:0;border:0;background:none;font-size:14px;font-weight:500;color:var(--blue)}
+.kicker .dot{display:none}
+.crumbs{font-size:13px;color:var(--gray)}.crumbs a{color:var(--gray)}
+.hero-cta{justify-content:center}
+
+/* facts: white boxes with the site's shadow; the first one in the brand gradient */
+.facts{margin-top:-40px}
+.fact{border:0;border-radius:15px;box-shadow:var(--shadow);padding:16px 18px}
+.fact span{font-size:13px;color:var(--gray)}
+.fact strong{font-size:15px;font-weight:600;color:var(--head)}
+.fact.lead-card{background:var(--grad)}
+.fact.lead-card .worldmap{display:none}
+.fact.lead-card strong{font-size:17px}
+
+/* one column like the main site's pages: no dashboard sidebar */
+.layout{display:block;padding-top:70px}
+.sidebar{display:none}
+
+/* sections sit open on the page; headings are the site's two-tone headings */
+.block{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;margin:0 0 90px;scroll-margin-top:100px}
+.eyebrow{display:none}
+h2,.sh{font-weight:700;font-size:40px;line-height:1.2;color:var(--head);margin:0 0 24px}
+.script{font-family:inherit;font-style:normal;font-weight:700;font-size:inherit;color:var(--gray)}
+.lead{font-size:16px;line-height:1.6;color:var(--ink);max-width:880px;margin:0 0 50px}
+.small{font-size:14px;color:var(--gray)}
+h3{font-weight:600}
+
+/* photos, map, cards */
+.gallery{grid-auto-rows:190px;gap:16px}
+.gph{border-radius:0;box-shadow:var(--shadow)}
+.gph figcaption{background:rgba(255,255,255,.85);color:#1D1D1F;border:0;border-radius:15px;font-weight:500;backdrop-filter:none}
+.map img{box-shadow:var(--shadow)}
+.pins a{border-radius:15px;font-family:Poppins,sans-serif}
+.brief,.gcard,.two-col>div{background:#fff;border:0;border-radius:0;box-shadow:var(--shadow)}
+.brief{padding:20px}
+.br-n{background:var(--grad)}
+.br-n b{background:var(--accent)}
+.br-b h3{font-size:17px;color:var(--head)}
+.br-meta li{font-weight:500;font-size:13px;background:#eef5fb;color:var(--blue);border-radius:15px}
+.br-meta .m-km{background:#eef5fb;color:var(--blue)}
+.br-meta .m-time{background:var(--bg);color:var(--head)}
+.br-hl{font-size:14px}
+.br-hl li::marker{color:var(--accent)}
+.gtk{gap:20px}
+.gcard{padding:22px}
+.gcard h3{font-size:17px}
+.gcard p{font-size:14px}
+.months .mo{border-radius:8px;font-family:Poppins,sans-serif}
+.pick{border-radius:15px;background:#fff;box-shadow:var(--shadow);border:0}
+.pick .script{font-size:18px;color:var(--blue)}
+.two-col{gap:24px}
+.two-col>div{padding:22px 26px}
+.inc-h{font-size:18px;color:var(--head)}
+ul.ticks li:before{background:#e3f1fb}
+ul.ticks li:after{border-color:var(--blue)}
+.mo-peak{background:#0E68A7}.mo-dry{background:#128ADE}.mo-shoulder{background:#BFDDF3;color:#0b4c7a}
+.mlegend{font-size:13px;color:var(--gray)}
+
+/* sign-off: like the site's "Global Insight. Local Respect." banner, centred on a light background */
+.signoff{position:relative;text-align:center;background:#fff;box-shadow:var(--shadow);padding:65px 40px;color:var(--ink);overflow:hidden}
+.signoff .worldmap{display:block}
+.signoff .worldmap:before{background:var(--blue);opacity:.07}
+.signoff .brand-line{color:var(--head)}
+.signoff p{max-width:760px;margin-left:auto;margin-right:auto;color:var(--ink);font-size:16px}
+.signoff .script{color:var(--gray)}
+.signoff .btn-ghost{background:#fff;color:var(--blue)!important;border-color:var(--blue)}
+.covers{justify-content:center}
+.covers li{color:var(--blue);background:#eef5fb;border:0;border-radius:15px;font-weight:500}
+.signoff .sign-desk{justify-content:center;color:var(--gray);border-top:1px solid var(--line)}
+.signoff .sign-desk b{color:var(--head)}
+.signoff .sign-desk a{color:var(--blue)}
+.credits{margin-bottom:0}
+.credits h2{font-size:22px}
+.credits li{font-size:13px;color:var(--gray)}
+
+/* footer, as on the main site */
+.footer-section{margin-top:100px;padding-bottom:30px;color:#212529;font-size:15px}
+.foot-row{display:grid;grid-template-columns:2fr 4fr 3fr 3fr;gap:24px}
+.foot-head{font-weight:700;font-size:18px;text-transform:uppercase;margin-bottom:15px;color:#212529}
+.border-top1{height:1px;background:#d6d6da}
+.foot-link{margin:0 0 8px;line-height:1.5}
+.foot-link a{color:#212529;text-decoration:none}
+.foot-link a:hover{color:var(--blue)}
+.foot-link .ic{color:var(--blue);margin-right:2px}
+.mt-3{margin-top:1rem}
+.copyright{margin-top:1.5rem;padding-top:16px;border-top:1px solid #d6d6da;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px}
+.credit-note{color:var(--gray);font-size:13px}
+
+/* WhatsApp and mail tabs on the right edge, and back to top, as on the main site */
+.b-notification-bar{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:12px}
+.nb{display:flex;align-items:center;justify-content:center;width:58px;height:58px;color:#fff}
+.nb svg{width:26px;height:26px}
+.nb-wa{background:#25A35A}
+.nb-mail{background:#1076BE}
+.return-to-top{position:fixed;right:20px;bottom:20px;width:40px;height:40px;border-radius:50%;background:#1076BE;color:#fff;display:flex;align-items:center;justify-content:center;z-index:35}
+.return-to-top svg{width:20px;height:20px}
+.wa-float{display:none}
+
+@media (max-width:991px){
+  .navbar-toggler{display:block}
+  .navbar-collapse{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;padding:10px 16px 18px;box-shadow:0 8px 16px rgba(0,0,0,.12)}
+  .menu-open .navbar-collapse{display:flex}
+  .nav-section{background:rgba(255,255,255,.7);backdrop-filter:blur(70px);-webkit-backdrop-filter:blur(70px);padding-top:0}
+  .snav-in{position:relative;min-height:68px}
+  .snav .logo-img{width:120px}
+  .navbar-nav{flex-direction:column}
+  .nav-link{padding:10px 4px}
+  .foot-row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .hero{padding:140px 0 80px}
+  .hero h1{font-size:34px}
+  .tagline{font-size:16px}
+  h2,.sh{font-size:28px}
+  .block{margin-bottom:60px}
+  .signoff{padding:40px 20px}
+  .foot-row{grid-template-columns:1fr}
+  .b-notification-bar{display:none}
+  .footer-section{padding-bottom:96px}
+  .return-to-top{bottom:84px}
+  .bookbar{border-radius:15px;background:rgba(255,255,255,.85)}
+  .bb-main{background:var(--grad)!important;border-radius:15px!important}
+  .bb-call{background:#1076BE!important;border-radius:15px!important}
+}
+@media print{
+  .nav-section,.b-notification-bar,.return-to-top{display:none!important}
+  .hero{padding:50px 0 60px}
+  .block{margin-bottom:40px}
+}
